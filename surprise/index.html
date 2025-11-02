@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Beautiful! — A Surprise</title>
+  <meta name="description" content="A personalized birthday surprise with a love letter, photos, music and confetti.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Confetti canvas (canvas-based for performance) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" role="banner">
+    <div class="brand" aria-hidden="true">🎉</div>
+    <div class="top-controls" role="toolbar" aria-label="Controls">
+      <button id="music-toggle" class="icon-btn" aria-pressed="false" title="Play or pause music">🎵 <span class="sr-only">Play music</span></button>
+      <button id="mute-toggle" class="icon-btn" aria-pressed="false" title="Mute / unmute sound effects">🔈 <span class="sr-only">Mute effects</span></button>
+      <a class="small-link" href="#love-letter">Love Letter</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <h1 id="hero-title" class="big-gradient">Happy Birthday, Beautiful!</h1>
+
+        <p class="lead">Today is all about you — I made this to celebrate everything I love about you.</p>
+
+        <div class="hero-actions">
+          <button id="reveal-heart" class="heart-btn" aria-pressed="false" aria-controls="secret-message" aria-label="Reveal secret message">
+            <svg viewBox="0 0 24 24" class="heart-svg" aria-hidden="true"><path d="M12 21s-7-4.6-9-7.2C-0.6 9.7 3.8 4 8.5 6.6 10 7.6 11.2 9.1 12 10.2c.8-1.1 2-2.6 3.5-3.6C20.2 4 24.6 9.7 21 13.8 19 16.4 12 21 12 21z" /></svg>
+            <span class="btn-label">Open my surprise</span>
+          </button>
+
+          <a id="gallery-open" class="btn" href="#gallery">View Photos</a>
+        </div>
+
+        <div id="secret-message" class="secret hidden" role="region" aria-live="polite" aria-hidden="true">
+          <div class="secret-card" role="article">
+            <h2 class="secret-title">To my dearest [Her Name]</h2>
+            <p class="secret-text">Every sunrise with you feels like a new song. The small moments we share are the ones I keep forever. Thank you for being my constant, my laughter, my home. — Love, <strong>[Your Name]</strong></p>
+            <div class="secret-actions">
+              <button id="read-letter" class="btn small">Read my letter</button>
+              <button id="share-hug" class="btn ghost small">Send a virtual hug 🤗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+      </div>
+    </section>
+
+    <!-- Love Letter -->
+    <section id="love-letter" class="love-letter" aria-labelledby="letter-heading">
+      <div class="love-inner">
+        <div class="card-wrap">
+          <button id="pulse-heart" class="pulse-heart" aria-pressed="false" aria-label="I love you">
+            <svg viewBox="0 0 100 100" class="pulse-heart-svg" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ff7aa2"/>
+                  <stop offset="50%" stop-color="#ffb199"/>
+                  <stop offset="100%" stop-color="#ffd166"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#g1)" d="M50 86s-26-15-36-27C3 43 17 30 30 34c8 2 12 9 20 9s12-7 20-9c13-4 27 9 16 25-10 12-36 27-36 27z"/>
+            </svg>
+          </button>
+
+          <article class="letter-card" role="article" aria-labelledby="letter-heading">
+            <h2 id="letter-heading" class="letter-title">A Love Letter for You</h2>
+
+            <div class="letter-body collapsed" id="letter-body" data-fulltext>
+              <!-- Short preview; full letter will be typed on request -->
+              <p class="preview">My love, you make ordinary days extraordinary. On your birthday I want you to feel cherished, celebrated, and endlessly loved.</p>
+            </div>
+
+            <div class="letter-controls">
+              <button id="open-letter" class="btn">Open & Reveal</button>
+              <button id="print-letter" class="btn ghost small">Print</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery" aria-labelledby="gallery-heading">
+      <h3 id="gallery-heading" class="section-title">Memory Lane</h3>
+
+      <div class="gallery-inner">
+        <div class="gallery-main" role="region" aria-live="polite" aria-label="Photo gallery">
+          <button class="nav prev" aria-label="Previous photo">‹</button>
+          <div class="frame">
+            <!-- Replace these src with your photos in assets/photos/ -->
+            <img data-src="assets/photos/photo1.jpg" alt="Us at the beach" class="photo lazy" loading="lazy">
+            <img data-src="assets/photos/photo2.jpg" alt="That funny night" class="photo lazy" loading="lazy">
+            <img data-src="assets/photos/photo3.jpg" alt="Our cozy morning" class="photo lazy" loading="lazy">
+          </div>
+          <button class="nav next" aria-label="Next photo">›</button>
+        </div>
+
+        <div class="thumbnails" role="toolbar" aria-label="Photo thumbnails">
+          <button class="thumb" data-index="0" aria-label="Photo 1 thumbnail"><img src="assets/photos/photo1.jpg" alt=""></button>
+          <button class="thumb" data-index="1" aria-label="Photo 2 thumbnail"><img src="assets/photos/photo2.jpg" alt=""></button>
+          <button class="thumb" data-index="2" aria-label="Photo 3 thumbnail"><img src="assets/photos/photo3.jpg" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-inner">
+        <p>Wishing you the sweetest day. Click the cake for another surprise.</p>
+        <button id="cake" class="cake" aria-label="Surprise cake">🎂</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/happy-birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Small helper for screen-readers -->
+  <div id="toast" role="status" aria-live="polite" class="sr-only"></div>
+</body>
+</html>
